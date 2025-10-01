@@ -1,9 +1,17 @@
 import React from "react";
-import { Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
+import { IoAdd } from "react-icons/io5";
+
 function AddButton() {
+  const navigate = useNavigate();
+
+  const handleClick = () => {
+    navigate("/notes/new");
+  };
+
   return (
-    <button className="note-app__add-button action">
-      <Link to="/notes/new">Tambah</Link>
+    <button className="action" onClick={handleClick}>
+      <IoAdd />
     </button>
   );
 }

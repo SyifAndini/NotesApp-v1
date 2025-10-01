@@ -1,17 +1,26 @@
 import React from "react";
 import PropTypes from "prop-types";
+import LocaleConsumer from "../contexts/LocaleContext";
 
 function SearchNotes({ keyword, onSearch }) {
   return (
-    <div className="note-search">
-      <input
-        type="text"
-        placeholder="Cari catatan ..."
-        className="note-input__title"
-        value={keyword}
-        onChange={(e) => onSearch(e.target.value)}
-      />
-    </div>
+    <LocaleConsumer>
+      {({ locale }) => {
+        return (
+          <div className="search-bar">
+            <input
+              type="text"
+              placeholder={
+                locale == "id" ? "Cari catatan ..." : "Search notes ..."
+              }
+              className="note-input__title"
+              value={keyword}
+              onChange={(e) => onSearch(e.target.value)}
+            />
+          </div>
+        );
+      }}
+    </LocaleConsumer>
   );
 }
 

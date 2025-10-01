@@ -2,37 +2,40 @@ import React, { useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import SearchNotes from "../components/SearchNotes";
 import NoteList from "../components/NoteList";
-import { getActiveNotes } from "../utils/local-data";
 import AddButton from "../components/AddButton";
 import PropTypes from "prop-types";
+import { LocaleConsumer } from "../contexts/LocaleContext";
 
-function HomePage({ notes, onArchive, onDelete }) {
+function HomePage({ notes }) {
   const [searchParams, setSearchParams] = useSearchParams();
   const defaultKeyword = searchParams.get("keyword") || "";
   const [keyword, setKeyword] = useState(defaultKeyword);
 
-  const activeNotes = getActiveNotes(notes);
-  const filteredNotes = activeNotes.filter((note) =>
+  const filteredNotes = notes.filter((note) =>
     note.title.toLowerCase().includes(keyword.toLowerCase())
   );
 
   return (
-    <div>
-      <h2>Catatan Aktif</h2>
-      <SearchNotes
-        keyword={keyword}
-        onSearch={(k) => {
-          setKeyword(k);
-          setSearchParams({ keyword: k });
-        }}
-      />
-      <NoteList
-        notes={filteredNotes}
-        onArchive={onArchive}
-        onDelete={onDelete}
-      />
-      <AddButton />
-    </div>
+    <LocaleConsumer>
+      {({ locale }) => {
+        return (
+          <div>
+            <h2>{locale == "id" ? "Catatan Aktif" : "Active Notes"}</h2>
+            <SearchNotes
+              keyword={keyword}
+              onSearch={(k) => {
+                setKeyword(k);
+                setSearchParams({ keyword: k });
+              }}
+            />
+            <NoteList notes={filteredNotes} />
+            <div className="homepage__action">
+              <AddButton />
+            </div>
+          </div>
+        );
+      }}
+    </LocaleConsumer>
   );
 }
 

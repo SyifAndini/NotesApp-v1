@@ -1,4 +1,6 @@
 import React from "react";
+import { FaCheck } from "react-icons/fa6";
+import { LocaleConsumer } from "../contexts/LocaleContext";
 
 class NoteInput extends React.Component {
   constructor(props) {
@@ -38,24 +40,41 @@ class NoteInput extends React.Component {
 
   render() {
     return (
-      <form className="note-input" onSubmit={this.onSubmitEventHandler}>
-        <h2 className="note-input__title">Buat Catatan</h2>
-        <input
-          type="text"
-          placeholder="Ini adalah judul..."
-          value={this.state.title}
-          onChange={this.onTitleChangeEventHandler}
-          required
-        />
-        <textarea
-          className="note-input__body"
-          placeholder="Tuliskan catatanmu disini ..."
-          value={this.state.body}
-          onChange={this.onBodyChangeEventHandler}
-          required
-        ></textarea>
-        <button type="submit">Buat</button>
-      </form>
+      <LocaleConsumer>
+        {({ locale }) => {
+          return (
+            <form
+              className="add-new-page__input"
+              onSubmit={this.onSubmitEventHandler}
+            >
+              <input
+                type="text"
+                placeholder={
+                  locale === "id" ? "Judul catatan ..." : "Note title ..."
+                }
+                value={this.state.title}
+                onChange={this.onTitleChangeEventHandler}
+                required
+                className="add-new-page__input__title"
+              />
+              <textarea
+                className="add-new-page__input__body"
+                placeholder={
+                  locale === "id"
+                    ? "Tuliskan catatanmu disini ..."
+                    : "Write your notes here ..."
+                }
+                value={this.state.body}
+                onChange={this.onBodyChangeEventHandler}
+                required
+              ></textarea>
+              <button type="submit" className="action add-new-page__action">
+                <FaCheck />
+              </button>
+            </form>
+          );
+        }}
+      </LocaleConsumer>
     );
   }
 }
